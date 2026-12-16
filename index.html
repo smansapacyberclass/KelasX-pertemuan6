@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan 6: Subprogram, Fungsi (Function) & Rekursi — Informatika Kelas X</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            darkbg: '#0B1120',
+            cardbg: '#111827',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-darkbg text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-darkbg/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/40 flex items-center justify-center text-sky-400 text-xl shrink-0">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                Pertemuan 6 dari 8 • 90 Menit
+              </span>
+              <span class="text-[11px] font-mono text-slate-400">Bab 2: Algoritma &amp; Struktur Data</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-white tracking-tight mt-0.5">
+              Subprogram, Fungsi (Function), Parameter &amp; Rekursi
+            </h1>
+          </div>
+        </div>
+
+        <!-- Progres Pertemuan 6 -->
+        <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2">
+          <div class="flex-1 min-w-[160px] sm:min-w-[200px]">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">Progres Sesi 6</span>
+              <span id="p6-progress-text" class="font-mono font-bold text-emerald-400">0% (0/4 Tahap)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="p6-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <button onclick="resetSession6()" class="text-xs text-slate-400 hover:text-rose-400 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 transition" title="Ulangi Pertemuan 6">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. RENCANA PEMBELAJARAN 90 MENIT -->
+    <section class="bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/25 border border-slate-800 rounded-2xl p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-mono text-sky-300 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-clock"></i> Alur Kegiatan Kelas (90 Menit)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Abstraksi Program Menggunakan Fungsi &amp; Pemecahan Rekursif</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Saat program makin kompleks, kita perlu memecahnya menjadi modul-modul kecil yang dapat digunakan berulang kali menggunakan <strong>Fungsi (Function)</strong>. Kita akan membedah prototipe fungsi, parameter, variabel lokal, konsep <strong>Fungsi Rekursif</strong> (langkah basis &amp; langkah rekursif), serta merancang <strong>Kasus Uji Persamaan Kuadrat</strong>!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 text-xs shrink-0 lg:w-80">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-sky-400 font-bold">00–20 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">1. Prototipe &amp; Fungsi</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-purple-400 font-bold">20–40 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">2. Fungsi Rekursif</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-amber-400 font-bold">40–65 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">3. Lab Rekursi &amp; Akar</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-emerald-400 font-bold">65–90 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">4. Aktivitas 10.2-07 &amp; 08</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TAHAP 1: PROTOTIPE, PARAMETER, RETURN & VARIABEL LOKAL -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-sky-400 uppercase">Tahap 1 • Abstraksi &amp; Modularitas (Subbab B.5)</span>
+          <h3 class="text-lg font-bold text-white">Membuat Fungsi, Memanggil Fungsi &amp; Variabel Lokal</h3>
+        </div>
+        <button onclick="toggleStageDone(1)" id="btn-stage-1" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center">
+          <i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham Tahap 1
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Contoh Kode Fungsi C -->
+        <div class="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2 mb-3">
+              <span class="font-bold text-sky-300">luas_bola.c (Hal. 76 • Fungsi Memanggil Fungsi)</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-emerald-300 border border-slate-800">Subprogram</span>
+            </div>
+            <pre class="text-slate-200 leading-relaxed overflow-x-auto"><span class="text-cyan-400">float</span> <span class="text-amber-300">hitungLuasLingkaran</span>(<span class="text-cyan-400">float</span> radius) {
+    <span class="text-cyan-400">float</span> luas; <span class="text-slate-500">// Variabel lokal milik hitungLuasLingkaran</span>
+    luas = <span class="text-amber-400">3.14</span> * radius * radius;
+    <span class="text-purple-400">return</span> luas;
+}
+
+<span class="text-cyan-400">float</span> <span class="text-amber-300">hitungLuasBola</span>(<span class="text-cyan-400">float</span> radius) {
+    <span class="text-cyan-400">float</span> luas; <span class="text-slate-500">// Variabel lokal berbeda (alamat memori terpisah)</span>
+    luas = <span class="text-amber-400">4.0</span> * <span class="text-amber-300">hitungLuasLingkaran</span>(radius);
+    <span class="text-purple-400">return</span> luas;
+}</pre>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 text-[11px] font-sans text-slate-400">
+            <i class="fa-solid fa-layer-group text-sky-400 mr-1"></i>
+            <strong>Abstraksi:</strong> Di diagram alir, fungsi dilambangkan dengan simbol <strong>Subprogram</strong> (kotak bergaris ganda di kiri dan kanan).
+          </div>
+        </div>
+
+        <!-- 3 Pilar Fungsi -->
+        <div class="lg:col-span-6 grid grid-cols-1 gap-3 text-xs">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-sky-400 text-sm">1. Prototipe Fungsi (3 Elemen Utama)</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-300">Deklarasi</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Terdiri atas: (a) <strong>Tipe nilai kembalian</strong> (misal <code>float</code> / <code>int</code>), (b) <strong>Nama fungsi</strong> yang deskriptif, dan (c) <strong>Daftar parameter</strong> masukan di dalam tanda kurung <code>(...)</code>.</p>
+          </div>
+
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-amber-400 text-sm">2. Kata Kunci <code class="text-purple-300">return</code></span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Keluaran Fungsi</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Mengakhiri eksekusi fungsi seketika dan mengirimkan hasil perhitungan kembali ke bagian program yang memanggil fungsi tersebut.</p>
+          </div>
+
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-emerald-400 text-sm">3. Variabel Lokal (Local Scope)</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300">Aman &amp; Terisolasi</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">Variabel yang dideklarasikan di dalam suatu fungsi (misal <code>luas</code>) hanya hidup di dalam fungsi itu saja, sehingga tidak bentrok walau namanya sama di fungsi lain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TAHAP 2: FUNGSI REKURSIF (LANGKAH BASIS & LANGKAH REKURSIF) -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-purple-400 uppercase">Tahap 2 • Pemanggilan Diri Sendiri (Subbab B.5.d)</span>
+          <h3 class="text-lg font-bold text-white">Anatomi Fungsi Rekursif: <span class="text-emerald-400">Langkah Basis</span> &amp; <span class="text-amber-400">Langkah Rekursif</span></h3>
+        </div>
+        <button onclick="toggleStageDone(2)" id="btn-stage-2" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center">
+          <i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham Rekursi
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <!-- Kartu 1: Contoh Rekursi Buku Hal 78 -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="font-bold text-purple-400 text-sm flex items-center justify-between">
+            <span><i class="fa-solid fa-arrows-spin mr-1.5"></i> 1. Fungsi Rekursif f(n) (Buku Hal. 78)</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-300">f(0) = 3</span>
+          </div>
+          <pre class="bg-slate-900 border border-slate-800 rounded-lg p-3 font-mono text-[11px] text-slate-200 overflow-x-auto"><span class="text-cyan-400">int</span> <span class="text-amber-300">f</span>(<span class="text-cyan-400">int</span> n) {
+    <span class="text-purple-400">if</span> (n == <span class="text-amber-300">0</span>)
+        <span class="text-purple-400">return</span> <span class="text-emerald-400">3</span>;               <span class="text-slate-500">// 1. LANGKAH BASIS (Berhenti)</span>
+    <span class="text-purple-400">else</span>
+        <span class="text-purple-400">return</span> <span class="text-amber-300">2</span> * <span class="text-amber-300">f</span>(n - <span class="text-amber-300">1</span>) + <span class="text-amber-300">4</span>;  <span class="text-slate-500">// 2. LANGKAH REKURSIF</span>
+}</pre>
+          <p class="text-slate-300 leading-relaxed">
+            <strong>Langkah Basis</strong> adalah syarat berhenti di mana fungsi tidak memanggil dirinya sendiri lagi. <strong>Langkah Rekursif</strong> memecah masalah menjadi versi lebih kecil (<code>n - 1</code>) menuju basis.
+          </p>
+        </div>
+
+        <!-- Kartu 2: Contoh Faktorial Aktivitas 10.2-07 No. 4 -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="font-bold text-emerald-400 text-sm flex items-center justify-between">
+            <span><i class="fa-solid fa-exclamation mr-1.5"></i> 2. Fungsi Rekursif Faktorial n! (Aktivitas 10.2-07)</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300">n! = n &times; (n-1)!</span>
+          </div>
+          <pre class="bg-slate-900 border border-slate-800 rounded-lg p-3 font-mono text-[11px] text-slate-200 overflow-x-auto"><span class="text-cyan-400">int</span> <span class="text-amber-300">faktorial</span>(<span class="text-cyan-400">int</span> n) {
+    <span class="text-purple-400">if</span> (n == <span class="text-amber-300">0</span> || n == <span class="text-amber-300">1</span>)
+        <span class="text-purple-400">return</span> <span class="text-emerald-400">1</span>;               <span class="text-slate-500">// Langkah Basis: 0! = 1, 1! = 1</span>
+    <span class="text-purple-400">else</span>
+        <span class="text-purple-400">return</span> n * <span class="text-amber-300">faktorial</span>(n - <span class="text-amber-300">1</span>); <span class="text-slate-500">// Langkah Rekursif</span>
+}</pre>
+          <p class="text-[11px] text-rose-300 bg-rose-950/30 border border-rose-500/20 rounded-lg p-2">
+            <strong>Waspada Infinite Recursion:</strong> Jika <code>n</code> negatif (misal <code>faktorial(-3)</code>), nilai <code>n - 1</code> menjauhi 0 sehingga basis tidak pernah tercapai (<em>Stack Overflow</em>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TAHAP 3: SIMULATOR TUMPUKAN REKURSI & AKAR PERSAMAAN KUADRAT (AKTIVITAS 10.2-08-UP) -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-amber-400 uppercase">Tahap 3 • Laboratorium Interaktif (Subbab B.5 &amp; Aktivitas 10.2-08-UP)</span>
+          <h3 class="text-lg font-bold text-white">Simulator Panggilan Rekursif &amp; Kasus Uji Persamaan Kuadrat</h3>
+        </div>
+        <span id="func-sim-badge" class="self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400">
+          Simulasi Diuji: 0/2 Mode
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- LAB A: Simulator Call Stack Rekursi -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="font-bold text-purple-300"><i class="fa-solid fa-layer-group mr-1.5"></i> Lab A: Penelusuran Rekursi</span>
+            <span class="font-mono text-[11px] text-slate-400">n = 0 s.d. 6</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-slate-300 font-mono">Nilai n:</label>
+            <input type="number" id="rec-n-input" value="4" min="0" max="6" class="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-white focus:outline-none focus:border-purple-400">
+            <button onclick="runRecursionLab('fact')" class="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 font-mono font-semibold transition">
+              Hitung faktorial(n)
+            </button>
+            <button onclick="runRecursionLab('book')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-mono font-semibold transition">
+              Hitung f(n) Hal.78
+            </button>
+          </div>
+          <pre id="rec-lab-output" class="bg-slate-900/80 border border-slate-800 rounded-lg p-3 font-mono text-[11px] text-slate-300 min-h-[140px] whitespace-pre-wrap">Klik salah satu tombol fungsi rekursif di atas untuk melihat urutan pemanggilan dan kembalian nilainya...</pre>
+        </div>
+
+        <!-- LAB B: Simulator Kasus Uji Persamaan Kuadrat (Aktivitas 10.2-08-UP) -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="font-bold text-amber-300"><i class="fa-solid fa-square-root-variable mr-1.5"></i> Lab B: Kasus Uji Akar Kuadrat (10.2-08-UP)</span>
+            <span class="font-mono text-[11px] text-slate-400">ax&sup2; + bx + c = 0</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 font-mono">
+            <div>
+              <label class="block text-slate-400 mb-1">int a =</label>
+              <input type="number" id="quad-a" value="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">int b =</label>
+              <input type="number" id="quad-b" value="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">int c =</label>
+              <input type="number" id="quad-c" value="-4" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-amber-400">
+            </div>
+          </div>
+          <button onclick="runQuadraticLab()" class="w-full py-2 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold transition">
+            <i class="fa-solid fa-flask mr-1"></i> Uji Rumus ABC &amp; Validasi Batas
+          </button>
+          <div id="quad-lab-output" class="bg-slate-900/80 border border-slate-800 rounded-lg p-3 font-mono text-[11px] text-slate-300 min-h-[105px] space-y-1">
+            <p class="font-sans text-slate-500 italic">Coba nilai a=0 (pembagian dengan nol) atau b&sup2;-4ac &lt; 0 (akar negatif) untuk melihat pengecekan kondisi!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TAHAP 4: LEMBAR KERJA DIGITAL AKTIVITAS 10.2-07-UP & 10.2-08-UP -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-emerald-400 uppercase">Tahap 4 • Lembar Kerja Siswa (Aktivitas 10.2-07-UP &amp; 10.2-08-UP)</span>
+          <h3 class="text-lg font-bold text-white">Latihan Mandiri: Pemanggilan Fungsi, Rekursi &amp; Kasus Uji Persamaan Kuadrat</h3>
+        </div>
+        <span id="badge-wk6-done" class="self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400">
+          Belum Selesai
+        </span>
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-xs sm:text-sm text-slate-300">
+        Jawab 5 soal evaluasi fungsi dan perancangan kasus uji berdasarkan <strong>Aktivitas 10.2-07-UP</strong> dan <strong>Aktivitas 10.2-08-UP</strong>:
+      </div>
+
+      <!-- Tabel 5 Soal -->
+      <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left font-mono text-xs">
+            <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">No</th>
+                <th class="py-2.5 px-3">Pertanyaan / Kasus Uji</th>
+                <th class="py-2.5 px-3">Jawaban Siswa</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-200">
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">1</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Aktivitas 10.2-07 No. 1 (Luas Permukaan Kubus):</strong><br>
+                  Jika panjang sisi kubus <code>s = 5</code>, berapa nilai kembalian fungsi <code>6 * luasPersegi(5)</code>?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk6-q1" placeholder="Angka..." class="w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">2</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Aktivitas 10.2-07 No. 4 (Fungsi Rekursif Faktorial):</strong><br>
+                  Berapa nilai kembalian dari pemanggilan <code class="text-amber-300 font-mono">faktorial(5)</code>?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk6-q2" placeholder="Angka..." class="w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">3</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Fungsi Rekursif Buku Hal. 78:</strong><br>
+                  <code>f(0) = 3</code> dan <code>f(n) = 2 * f(n - 1) + 4</code>.<br>
+                  Berapa nilai dari <code class="text-sky-300 font-mono">f(2)</code>? (Hitung <code>f(1)</code> dulu, lalu <code>f(2)</code>)
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk6-q3" placeholder="Angka..." class="w-40 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">4</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Aktivitas 10.2-08-UP (Kasus Uji Pembagian Nol):</strong><br>
+                  Pada rumus akar kuadrat <code>(-b &plusmn; &radic;(b&sup2; - 4ac)) / (2a)</code>, nilai variabel mana yang <strong>tidak boleh bernilai 0</strong> agar tidak terjadi pembagian dengan nol?
+                </td>
+                <td class="py-3 px-3">
+                  <select id="wk6-q4" class="w-48 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                    <option value="">-- Pilih Variabel --</option>
+                    <option value="a">Variabel a (a == 0)</option>
+                    <option value="b">Variabel b (b == 0)</option>
+                    <option value="c">Variabel c (c == 0)</option>
+                  </select>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">5</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Aktivitas 10.2-08-UP (Kasus Uji Akar Bilangan Negatif):</strong><br>
+                  Manakah kombinasi masukan <code>(a, b, c)</code> berikut yang menghasilkan <strong>akar bilangan negatif</strong> (<code>b&sup2; - 4ac &lt; 0</code>)?
+                </td>
+                <td class="py-3 px-3">
+                  <select id="wk6-q5" class="w-48 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                    <option value="">-- Pilih Kasus Uji --</option>
+                    <option value="1,3,-4">a=1, b=3, c=-4</option>
+                    <option value="1,2,1">a=1, b=2, c=1</option>
+                    <option value="1,2,5">a=1, b=2, c=5</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="checkWorksheet6()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+          <i class="fa-solid fa-check-double mr-1.5"></i> Periksa Jawaban Saya
+        </button>
+      </div>
+
+      <div id="wk6-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- 6. PANEL KIRIM LAPORAN KELULUSAN KE WHATSAPP GURU (ANTI-EDIT / CHECKSUM) -->
+    <section id="wa-report-section" class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-emerald-400 uppercase">Pengumpulan Tugas • Verifikasi Integritas Data</span>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+            Kirim Laporan Selesai 100% ke WhatsApp Guru
+          </h3>
+        </div>
+        <span id="wa-lock-badge" class="self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          <i class="fa-solid fa-lock mr-1"></i> Terkunci (Selesaikan 4/4 Tahap)
+        </span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Setelah seluruh <strong>4 Tahap (100%)</strong> selesai, isi identitas lengkap di bawah ini untuk membuat <strong>Token Verifikasi Anti-Edit</strong> dan mengirim rekap jawaban otomatis ke WhatsApp Guru (<code class="text-emerald-300 font-bold">085648975596</code>).
+      </p>
+
+      <!-- Form Identitas Siswa -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1.5">Nama Lengkap Siswa <span class="text-rose-400">*</span></label>
+          <input type="text" id="student-name" oninput="refreshReportPreview()" placeholder="Contoh: Ahmad Fauzan" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1.5">Kelas <span class="text-rose-400">*</span></label>
+          <input type="text" id="student-class" oninput="refreshReportPreview()" placeholder="Contoh: X-3" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1.5">Nomor Absen <span class="text-rose-400">*</span></label>
+          <input type="number" id="student-absen" oninput="refreshReportPreview()" placeholder="Contoh: 12" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Pratinjau Laporan & Token Anti-Edit -->
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-mono text-slate-400"><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> Pratinjau Pesan &amp; Tanda Tangan Digital (Checksum):</span>
+          <span id="report-hash-pill" class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
+            SIG6: MENUNGGU_100%
+          </span>
+        </div>
+        <pre id="wa-preview-text" class="text-xs font-mono text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg p-3 whitespace-pre-wrap select-none">Selesaikan 4/4 tahap terlebih dahulu untuk membuka pratinjau laporan...</pre>
+        <p class="text-[11px] text-slate-400">
+          <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i>
+          <strong>Keamanan Anti-Edit:</strong> Kode <code class="text-amber-300">SIG6-XXXX-XXXX-XXXX</code> dihitung secara matematis dari Nama, Kelas, Absen, Status 100%, Waktu Selesai, dan seluruh jawaban Aktivitas 10.2-07 &amp; 10.2-08.
+        </p>
+      </div>
+
+      <!-- Tombol Aksi Kirim WA & Salin -->
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button id="btn-copy-report" onclick="copyReportToClipboard()" disabled class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed transition flex items-center justify-center gap-2">
+          <i class="fa-regular fa-copy"></i> Salin Teks Laporan
+        </button>
+        <button id="btn-send-wa" onclick="sendReportToWhatsApp()" disabled class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> Kirim Hasil ke WA Guru (085648975596)
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. PANEL KHUSUS GURU: VERIFIKATOR KEASLIAN PESAN WHATSAPP -->
+    <section class="bg-slate-950/90 border border-slate-800/90 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white">Panel Verifikator Khusus Guru (Cek Keaslian Laporan Pertemuan 6)</h4>
+            <p class="text-[11px] text-slate-400">Tempelkan pesan WhatsApp dari siswa untuk memeriksa keaslian laporan &amp; tanda tangan digital <code>SIG6-...</code>.</p>
+          </div>
+        </div>
+        <button onclick="toggleTeacherVerifier()" id="btn-toggle-verifier" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition">
+          <i class="fa-solid fa-eye mr-1"></i> Buka Alat Cek Guru
+        </button>
+      </div>
+
+      <div id="teacher-verifier-box" class="hidden space-y-3 pt-2 border-t border-slate-800/80">
+        <textarea id="verifier-wa-input" rows="5" placeholder="Tempelkan (Paste) seluruh teks pesan WhatsApp Pertemuan 6 yang dikirim siswa ke sini..." class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-400 rounded-xl p-3 text-xs font-mono text-slate-200 focus:outline-none"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="document.getElementById('verifier-wa-input').value=''; document.getElementById('verifier-result').classList.add('hidden');" class="px-3 py-2 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            Bersihkan
+          </button>
+          <button onclick="verifyWhatsAppMessage()" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/20 transition">
+            <i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i> Verifikasi Tanda Tangan Digital
+          </button>
+        </div>
+        <div id="verifier-result" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong class="text-slate-300">Modul Informatika Kelas X</strong> — Bab 2: Algoritma dan Struktur Data (Pertemuan 6 dari 8)</p>
+      <p class="text-sky-400/80 font-mono">Siap lanjut ke Pertemuan 7: Algoritma Pencarian (Searching) &amp; Pengurutan (Sorting)</p>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 border border-emerald-500/60 text-emerald-200 rounded-xl p-3.5 shadow-2xl text-xs"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const stateP6 = {
+      stage1: false,
+      stage2: false,
+      testedLabs: new Set(),
+      simDone: false,
+      worksheetDone: false,
+      completedAt: null
+    };
+
+    const TEACHER_WA_NUMBER = '6285648975596';
+
+    // ==================== SIMULATOR REKURSI & AKAR KUADRAT (TAHAP 3) ====================
+    function runRecursionLab(mode) {
+      let n = parseInt(document.getElementById('rec-n-input').value, 10);
+      if (isNaN(n) || n < 0) n = 0;
+      if (n > 6) n = 6;
+      document.getElementById('rec-n-input').value = n;
+
+      const out = document.getElementById('rec-lab-output');
+      let trace = [];
+
+      if (mode === 'fact') {
+        function traceFact(k) {
+          if (k === 0 || k === 1) {
+            trace.push(`→ Basis tercapai: faktorial(${k}) = 1`);
+            return 1;
+          }
+          trace.push(`Panggil faktorial(${k}) = ${k} * faktorial(${k - 1})`);
+          const sub = traceFact(k - 1);
+          const res = k * sub;
+          trace.push(`← Kembalikan faktorial(${k}) = ${k} * ${sub} = ${res}`);
+          return res;
+        }
+        const finalVal = traceFact(n);
+        out.textContent = trace.join('\n') + `\n\nHASIL AKHIR: faktorial(${n}) = ${finalVal}`;
+      } else {
+        function traceBook(k) {
+          if (k === 0) {
+            trace.push(`→ Basis tercapai: f(0) = 3`);
+            return 3;
+          }
+          trace.push(`Panggil f(${k}) = 2 * f(${k - 1}) + 4`);
+          const sub = traceBook(k - 1);
+          const res = 2 * sub + 4;
+          trace.push(`← Kembalikan f(${k}) = 2 * ${sub} + 4 = ${res}`);
+          return res;
+        }
+        const finalVal = traceBook(n);
+        out.textContent = trace.join('\n') + `\n\nHASIL AKHIR: f(${n}) = ${finalVal}`;
+      }
+
+      markLabTested('rec');
+    }
+
+    function runQuadraticLab() {
+      const a = parseFloat(document.getElementById('quad-a').value) || 0;
+      const b = parseFloat(document.getElementById('quad-b').value) || 0;
+      const c = parseFloat(document.getElementById('quad-c').value) || 0;
+      const out = document.getElementById('quad-lab-output');
+
+      const D = b * b - 4 * a * c;
+
+      if (a === 0) {
+        out.innerHTML = `
+          <div class="text-rose-400 font-bold">❌ ERROR: Pembagian dengan Nol (a = 0)</div>
+          <div>Rumus membutuhkan pembagi <code>2 * a = 0</code>.</div>
+          <div class="text-slate-300">Perilaku Program: <strong>Tidak dapat dihitung karena melibatkan pembagian dengan nol.</strong></div>
+        `;
+      } else if (D < 0) {
+        out.innerHTML = `
+          <div class="text-rose-400 font-bold">❌ ERROR: Diskriminan Negatif (D = ${D})</div>
+          <div><code>b² - 4ac = ${b}² - 4(${a})(${c}) = ${D} &lt; 0</code></div>
+          <div class="text-slate-300">Perilaku Program: <strong>Tidak dapat dihitung karena melibatkan akar bilangan negatif.</strong></div>
+        `;
+      } else {
+        const x1 = (-b - Math.sqrt(D)) / (2 * a);
+        const x2 = (-b + Math.sqrt(D)) / (2 * a);
+        out.innerHTML = `
+          <div class="text-emerald-400 font-bold">✓ VALID: Diskriminan D = ${D} (&ge; 0)</div>
+          <div>Akar 1 (x₁): <span class="text-white font-bold">${Number.isInteger(x1) ? x1 : x1.toFixed(2)}</span></div>
+          <div>Akar 2 (x₂): <span class="text-white font-bold">${Number.isInteger(x2) ? x2 : x2.toFixed(2)}</span></div>
+        `;
+      }
+
+      markLabTested('quad');
+    }
+
+    function markLabTested(labKey) {
+      stateP6.testedLabs.add(labKey);
+      const badge = document.getElementById('func-sim-badge');
+      if (stateP6.testedLabs.size >= 2 && !stateP6.simDone) {
+        stateP6.simDone = true;
+        badge.textContent = '✓ Kedua Lab Teruji (100%)';
+        badge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        updateProgress();
+        showToast('Lab Rekursi & Kasus Uji Akar Kuadrat selesai! Tahap 3 tuntas.');
+      } else if (!stateP6.simDone) {
+        badge.textContent = `Simulasi Diuji: ${stateP6.testedLabs.size}/2 Mode`;
+      }
+    }
+
+    // ==================== VALIDASI LEMBAR KERJA (TAHAP 4) ====================
+    function checkWorksheet6() {
+      const expected = {
+        'wk6-q1': '150',   // 6 * (5 * 5) = 150
+        'wk6-q2': '120',   // 5 * 4 * 3 * 2 * 1 = 120
+        'wk6-q3': '24',    // f(0)=3 -> f(1)=2(3)+4=10 -> f(2)=2(10)+4=24
+        'wk6-q4': 'a',     // pembagi 2*a -> a tidak boleh 0
+        'wk6-q5': '1,2,5'  // 2^2 - 4(1)(5) = 4 - 20 = -16 < 0
+      };
+
+      let correct = 0;
+      const total = Object.keys(expected).length;
+
+      Object.entries(expected).forEach(([id, ans]) => {
+        const el = document.getElementById(id);
+        const val = el.value.trim();
+        if (val === ans) {
+          correct++;
+          el.className = el.className.replace(/border-slate-700|border-rose-500/g, '') + ' border-emerald-500 bg-emerald-950/30';
+        } else {
+          el.className = el.className.replace(/border-slate-700|border-emerald-500/g, '') + ' border-rose-500 bg-rose-950/30';
+        }
+      });
+
+      const fb = document.getElementById('wk6-feedback');
+      fb.classList.remove('hidden');
+
+      if (correct === total) {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-950/40 border border-emerald-500/40 text-emerald-200';
+        fb.innerHTML = '<strong>🎉 Sempurna (5/5 Benar)!</strong> Kamu sudah menguasai pemanggilan subprogram kubus (<code>6 &times; 25 = 150</code>), penelusuran fungsi rekursif (<code>5! = 120</code> dan <code>f(2) = 24</code>), serta merancang kasus uji batas pada persamaan kuadrat!';
+        
+        const badge = document.getElementById('badge-wk6-done');
+        badge.textContent = '✓ Selesai (100%)';
+        badge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+
+        if (!stateP6.worksheetDone) {
+          stateP6.worksheetDone = true;
+          updateProgress();
+          showToast('Selamat! Seluruh aktivitas Pertemuan 6 selesai!');
+        }
+      } else {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-950/40 border border-rose-500/40 text-rose-200';
+        fb.innerHTML = `<strong>Hasil Pemeriksaan: ${correct} dari ${total} soal benar.</strong> Periksa kotak berwarna merah—hitung langkah demi langkah dari <code>f(0) = 3</code> &rarr; <code>f(1) = 10</code> &rarr; <code>f(2)</code>, serta cek nilai diskriminan <code>b&sup2; - 4ac &lt; 0</code>.`;
+      }
+    }
+
+    // ==================== ANTI-EDIT CHECKSUM & LAPORAN WHATSAPP ====================
+    function generateAntiEditSignatureP6(payloadString) {
+      const salt = 'SMANSAPA_INF_X_BAB2_PERTEMUAN6_2026_FUNCTIONS';
+      const full = salt + '|' + payloadString + '|' + salt.split('').reverse().join('');
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < full.length; i++) {
+        const ch = full.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i * 13);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const part1 = (h1 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+      const part2 = (h2 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+      return `SIG6-${part1.slice(0, 4)}-${part2.slice(0, 4)}-${part1.slice(4, 8)}`;
+    }
+
+    function getAnswersSummaryP6() {
+      return {
+        q1: document.getElementById('wk6-q1').value.trim() || '-',
+        q2: document.getElementById('wk6-q2').value.trim() || '-',
+        q3: document.getElementById('wk6-q3').value.trim() || '-',
+        q4: document.getElementById('wk6-q4').value.trim() || '-',
+        q5: document.getElementById('wk6-q5').value.trim() || '-'
+      };
+    }
+
+    function buildWhatsAppReportP6() {
+      const nama = document.getElementById('student-name').value.trim();
+      const kelas = document.getElementById('student-class').value.trim();
+      const absen = document.getElementById('student-absen').value.trim();
+      const ans = getAnswersSummaryP6();
+
+      if (!stateP6.completedAt) {
+        const now = new Date();
+        stateP6.completedAt = now.toLocaleString('id-ID', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+      }
+
+      const canonical = [
+        'P6',
+        nama.toUpperCase(),
+        kelas.toUpperCase(),
+        absen,
+        '100%',
+        ans.q1, ans.q2, ans.q3, ans.q4, ans.q5,
+        stateP6.completedAt
+      ].join('#');
+
+      const sig = generateAntiEditSignatureP6(canonical);
+
+      const message =
+`*LAPORAN SELESAI PERTEMUAN 6 (100%)*
+*Materi:* Subprogram, Fungsi (Function) & Rekursi
+----------------------------------
+*Nama Siswa:* ${nama || '(Belum diisi)'}
+*Kelas / Absen:* ${kelas || '-'} / No. ${absen || '-'}
+*Status Progres:* 100% (4/4 Tahap Selesai)
+*Waktu Selesai:* ${stateP6.completedAt} WIB
+
+*REKAP JAWABAN AKTIVITAS 10.2-07 & 10.2-08:*
+- No.1 (Luas Permukaan Kubus s=5) = ${ans.q1}
+- No.2 (Rekursif faktorial(5)) = ${ans.q2}
+- No.3 (Rekursif f(2) Hal.78) = ${ans.q3}
+- No.4 (Syarat Pembagi Nol Kuadrat) = ${ans.q4}
+- No.5 (Kasus Uji Akar Negatif) = ${ans.q5}
+----------------------------------
+*KODE VERIFIKASI ANTI-EDIT:*
+\`${sig}\`
+_(Jangan ubah isi pesan agar tanda tangan tetap valid)_`;
+
+      return { message, sig, isIdentityFilled: Boolean(nama && kelas && absen) };
+    }
+
+    function refreshReportPreview() {
+      const doneCount = [stateP6.stage1, stateP6.stage2, stateP6.simDone, stateP6.worksheetDone].filter(Boolean).length;
+      const isAllDone = doneCount === 4;
+
+      const lockBadge = document.getElementById('wa-lock-badge');
+      const previewEl = document.getElementById('wa-preview-text');
+      const sigPill = document.getElementById('report-hash-pill');
+      const btnWa = document.getElementById('btn-send-wa');
+      const btnCopy = document.getElementById('btn-copy-report');
+
+      if (!isAllDone) {
+        stateP6.completedAt = null;
+        lockBadge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i> Terkunci (${doneCount}/4 Tahap Selesai)`;
+        lockBadge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        sigPill.textContent = 'SIG6: MENUNGGU_100%';
+        previewEl.textContent = `Selesaikan seluruh 4 tahap terlebih dahulu (saat ini ${doneCount}/4 tahap selesai) untuk membuka laporan WhatsApp...`;
+
+        btnWa.disabled = true;
+        btnWa.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2';
+        btnCopy.disabled = true;
+        btnCopy.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed transition flex items-center justify-center gap-2';
+        return;
+      }
+
+      const report = buildWhatsAppReportP6();
+      lockBadge.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i> Siap Dikirim (100% Selesai)`;
+      lockBadge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      sigPill.textContent = report.sig;
+      previewEl.textContent = report.message;
+
+      if (report.isIdentityFilled) {
+        btnWa.disabled = false;
+        btnWa.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 cursor-pointer transition flex items-center justify-center gap-2';
+        btnCopy.disabled = false;
+        btnCopy.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition flex items-center justify-center gap-2';
+      } else {
+        btnWa.disabled = true;
+        btnWa.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-amber-400/80 border border-amber-500/30 cursor-not-allowed transition flex items-center justify-center gap-2';
+        btnCopy.disabled = true;
+        btnCopy.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed transition flex items-center justify-center gap-2';
+      }
+    }
+
+    function sendReportToWhatsApp() {
+      const report = buildWhatsAppReportP6();
+      if (!report.isIdentityFilled) {
+        showToast('Lengkapi Nama, Kelas, dan Nomor Absen terlebih dahulu!');
+        return;
+      }
+      const waUrl = `https://wa.me/${TEACHER_WA_NUMBER}?text=${encodeURIComponent(report.message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Membuka WhatsApp untuk mengirim laporan Pertemuan 6 ke 085648975596!');
+    }
+
+    function copyReportToClipboard() {
+      const report = buildWhatsAppReportP6();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = report.message;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks laporan & kode verifikasi anti-edit berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks laporan.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // ==================== VERIFIKATOR KHUSUS GURU ====================
+    function toggleTeacherVerifier() {
+      const box = document.getElementById('teacher-verifier-box');
+      const btn = document.getElementById('btn-toggle-verifier');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i> Tutup Alat Cek Guru';
+      } else {
+        box.classList.add('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i> Buka Alat Cek Guru';
+      }
+    }
+
+    function verifyWhatsAppMessage() {
+      const rawText = document.getElementById('verifier-wa-input').value;
+      const resBox = document.getElementById('verifier-result');
+      resBox.classList.remove('hidden');
+
+      if (!rawText.trim()) {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-amber-950/40 border border-amber-500/40 text-amber-200';
+        resBox.innerHTML = '<strong>⚠️ Kotak Masih Kosong:</strong> Tempelkan seluruh pesan laporan Pertemuan 6 dari WhatsApp siswa.';
+        return;
+      }
+
+      const namaMatch = rawText.match(/\*Nama Siswa:\*\s*(.+)/i);
+      const kelasAbsenMatch = rawText.match(/\*Kelas \/ Absen:\*\s*(.+?)\s*\/\s*No\.\s*(\d+)/i);
+      const statusMatch = rawText.match(/\*Status Progres:\*\s*(100%)/i);
+      const waktuMatch = rawText.match(/\*Waktu Selesai:\*\s*(.+?)\s*WIB/i);
+
+      const q1Match = rawText.match(/No\.1 \(Luas Permukaan Kubus s=5\) = ([^\n]+)/i);
+      const q2Match = rawText.match(/No\.2 \(Rekursif faktorial\(5\)\) = ([^\n]+)/i);
+      const q3Match = rawText.match(/No\.3 \(Rekursif f\(2\) Hal\.78\) = ([^\n]+)/i);
+      const q4Match = rawText.match(/No\.4 \(Syarat Pembagi Nol Kuadrat\) = ([^\n]+)/i);
+      const q5Match = rawText.match(/No\.5 \(Kasus Uji Akar Negatif\) = ([^\n]+)/i);
+      const sigMatch = rawText.match(/(SIG6-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4})/i);
+
+      if (!namaMatch || !kelasAbsenMatch || !statusMatch || !waktuMatch || !q1Match || !q2Match || !q3Match || !q4Match || !q5Match || !sigMatch) {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-rose-950/50 border border-rose-500/50 text-rose-200';
+        resBox.innerHTML = '<strong>❌ FORMAT TIDAK VALID / TERPOTONG:</strong> Pesan tidak memiliki format Pertemuan 6 yang lengkap atau kode <code>SIG6-XXXX-XXXX-XXXX</code> hilang.';
+        return;
+      }
+
+      const nama = namaMatch[1].trim();
+      const kelas = kelasAbsenMatch[1].trim();
+      const absen = kelasAbsenMatch[2].trim();
+      const waktu = waktuMatch[1].trim();
+
+      const canonical = [
+        'P6',
+        nama.toUpperCase(),
+        kelas.toUpperCase(),
+        absen,
+        '100%',
+        q1Match[1].trim(), q2Match[1].trim(), q3Match[1].trim(), q4Match[1].trim(), q5Match[1].trim(),
+        waktu
+      ].join('#');
+
+      const expectedSig = generateAntiEditSignatureP6(canonical);
+      const submittedSig = sigMatch[1].toUpperCase().trim();
+
+      if (submittedSig === expectedSig) {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-emerald-950/50 border border-emerald-500/50 text-emerald-200 space-y-1';
+        resBox.innerHTML = `
+          <div class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-lg"></i> VALID &amp; ASLI (PERTEMUAN 6 TERVERIFIKASI)
+          </div>
+          <p>Laporan atas nama <strong>${nama}</strong> (Kelas <strong>${kelas}</strong>, Absen <strong>${absen}</strong>) terkonfirmasi asli dari sistem pada <strong>${waktu} WIB</strong>.</p>
+          <p class="font-mono text-xs text-emerald-300/90">Checksum Cocok: ${expectedSig}</p>
+        `;
+      } else {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-rose-950/50 border border-rose-500/50 text-rose-200 space-y-1';
+        resBox.innerHTML = `
+          <div class="font-bold text-rose-300 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-lg"></i> PALSU / TELAH DIEDIT MANUAL DI WHATSAPP!
+          </div>
+          <p>Isi pesan telah diubah setelah dibuat oleh aplikasi.</p>
+          <p class="font-mono text-xs text-rose-300">Kode di Pesan: ${submittedSig} &ne; Seharusnya: ${expectedSig}</p>
+        `;
+      }
+    }
+
+    // ==================== KONTROL PROGRES & RESET ====================
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.innerHTML = `<div class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span>${msg}</span></div>`;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function updateProgress() {
+      const done = [stateP6.stage1, stateP6.stage2, stateP6.simDone, stateP6.worksheetDone].filter(Boolean).length;
+      const pct = Math.round((done / 4) * 100);
+      document.getElementById('p6-progress-text').textContent = `${pct}% (${done}/4 Tahap)`;
+      document.getElementById('p6-progress-bar').style.width = `${pct}%`;
+      refreshReportPreview();
+    }
+
+    function toggleStageDone(num) {
+      const key = num === 1 ? 'stage1' : 'stage2';
+      stateP6[key] = !stateP6[key];
+      const btn = document.getElementById(`btn-stage-${num}`);
+      if (stateP6[key]) {
+        btn.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Sudah Dipahami`;
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition self-start sm:self-center';
+        showToast(`Tahap ${num} berhasil ditandai selesai!`);
+      } else {
+        btn.innerHTML = `<i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham ${num === 1 ? 'Tahap 1' : 'Rekursi'}`;
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center';
+      }
+      updateProgress();
+    }
+
+    function resetSession6() {
+      stateP6.stage1 = false;
+      stateP6.stage2 = false;
+      stateP6.testedLabs.clear();
+      stateP6.simDone = false;
+      stateP6.worksheetDone = false;
+      stateP6.completedAt = null;
+
+      [1, 2].forEach(num => {
+        const btn = document.getElementById(`btn-stage-${num}`);
+        btn.innerHTML = `<i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham ${num === 1 ? 'Tahap 1' : 'Rekursi'}`;
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center';
+      });
+
+      document.getElementById('func-sim-badge').textContent = 'Simulasi Diuji: 0/2 Mode';
+      document.getElementById('func-sim-badge').className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400';
+      document.getElementById('rec-lab-output').textContent = 'Klik salah satu tombol fungsi rekursif di atas untuk melihat urutan pemanggilan dan kembalian nilainya...';
+      document.getElementById('quad-lab-output').innerHTML = '<p class="font-sans text-slate-500 italic">Coba nilai a=0 (pembagian dengan nol) atau b&sup2;-4ac &lt; 0 (akar negatif) untuk melihat pengecekan kondisi!</p>';
+
+      ['wk6-q1', 'wk6-q2', 'wk6-q3', 'wk6-q4', 'wk6-q5'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.className = el.className.replace(/border-emerald-500|border-rose-500|bg-emerald-950\/30|bg-rose-950\/30/g, '') + ' border-slate-700';
+      });
+      document.getElementById('wk6-feedback').classList.add('hidden');
+      document.getElementById('badge-wk6-done').textContent = 'Belum Selesai';
+      document.getElementById('badge-wk6-done').className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400';
+
+      updateProgress();
+      showToast('Pertemuan 6 telah di-reset ke awal.');
+    }
+
+    window.onload = function() {
+      updateProgress();
+    };
+  </script>
+</body>
+</html>
